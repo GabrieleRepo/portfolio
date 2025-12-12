@@ -11,7 +11,7 @@ It showcases my work, projects, and skills through a clean and responsive layout
 
 ## 📁 Project Structure
 - `/README.md` — this file  
-- `/src` — main source folder containing the website
+- `/docs` — main source folder containing the website
   - `index.html` — homepage of the portfolio
   - `/assets` — static assets
     - `/css` — stylesheets
