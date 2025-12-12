@@ -1,0 +1,278 @@
+/* -------------------------- */
+/* Body and global typography */
+/* -------------------------- */
+
+body {
+    background-color: #22272E;
+}
+
+/* Custom default text */
+.text-dark-mode {
+    color: #e5e7eb;
+}
+
+.accent-text {
+    color : #12C8A0;
+}
+
+.lead {
+    font-size: 1.10rem;
+}
+
+.highlighted {
+    font-style: italic;
+    color: #FFD558;
+}
+
+/* -------------------- */
+/* Navbar & Menu        */
+/* -------------------- */
+
+/* Navbar */
+.custom-navbar {
+    background-color: #18364D;
+    border: none ;
+    border-width:0;
+}
+
+.custom-navbar .navbar-brand {
+    color: #FFD558 !important;
+}
+
+/* Sandwich Menu Button */
+.custom-navbar .navbar-toggler {
+    border-color: #FFD558 !important; 
+}
+
+/* Offcanvas - Side Menu */
+.custom-offcanvas {
+    background-color: #133c55;
+    color: #FFFFFF;
+}
+
+.custom-offcanvas h5 {
+    color: #FFD558;
+}
+
+.custom-offcanvas .offcanvas-body .nav-item .nav-link{
+    text-align: center;
+    color: #FFFFFF;
+}
+
+.custom-offcanvas .nav-link:hover {
+    background-color: #FFD558 !important;
+    color: #212529 !important;
+    transform: translateX(3px);
+}
+
+/* Dropdown Menu In Offcanvas*/
+.dropdown-menu {
+    background-color: #1F5C7A !important;
+    padding: 10px 0;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.dropdown-item {
+    padding: 10px 20px;
+    color: #eaeaea !important;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #FFD558 !important;
+    color: #212529 !important;
+    transform: translateX(3px);
+}
+
+/* ------------ */
+/* HEADER       */
+/* ------------ */
+
+.custom-header {
+    background-color: #192C3E;
+}
+
+.custom-header h1, h3 {
+    color: #FFD558;
+}
+
+.custom-header p {
+    color: #FFFFFF;
+}   
+
+/* -------------------- */
+/* Sections / Layout     */
+/* -------------------- */
+
+/* Rounded Block */
+.blue-rounded-block {
+    background-color: #18364D;
+    padding: 35px;
+    padding-top: 25px;
+    padding-bottom: 25px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px #0E1A24;
+}
+
+/* Media Query - Mobile Display: padding reduction */
+@media (max-width: 576px) {
+    .blue-rounded-block {
+        padding: 20px;
+    }
+
+    .blue-rounded-block h2 {
+        text-align: center;
+    }
+}
+
+.blue-rounded-block h2 {
+    color: #FFD558
+}
+
+/* Horizontal Row */
+.section-divider {
+    border: 0;
+    height: 2px;
+    width: 40%;
+    background-color: #FFD558;
+    margin: 1rem auto 2rem auto;
+    border-radius: 1px;
+}
+
+
+/* ---------------------- */
+/* Custom Bootstrap Card  */
+/* ---------------------- */
+
+.blue-inner-card {
+    background-color: #264B66;
+    border-radius: 20px;
+    padding: 20px 24px;
+    overflow: hidden;
+}
+
+.blue-inner-card h5 {
+    color: #FFD558;
+}
+
+.blue-inner-card:hover {
+    transform: translateY(-6px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px #FFD558;
+    border-bottom: 1px solid #FFD558;
+}
+
+.blue-inner-card .card-footer {
+    box-sizing: border-box;     /* include padding in width */
+    width: 100%;                
+    margin: 0;                  /* eliminate extra margins */
+    background-color: #22272E;
+    border-radius: 0 0 20px 20px; /* only buttom angles */
+    padding: 12px 20px;
+}
+
+.blue-inner-card a {
+    text-decoration: none;
+}
+
+/* -------------------- */
+/* BUTTONS */
+/* -------------------- */
+
+/* Primary Button */
+.custom-primary {
+    background-color: #12C8A0;
+    color: #0F1A1F;             
+    font-weight: bold;
+    padding: 10px 20px;         
+    border: none;               
+    border-radius: 15px;          
+}
+
+.custom-primary:hover { 
+    background-color: #10B490;   
+    color: #ffffff;
+    transform: translateY(-2px); /* lifting effect */
+}
+
+.custom-primary:focus,
+.custom-primary:active {
+    background-color: #0E9E7D;
+    color: #ffffff;
+    outline: none;
+    box-shadow: 0 4px 12px #12C8A023; /* glow effect */
+}
+
+/* Primary Button Outline */
+.custom-primary-outline {
+    color: #12C8A0;
+    font-weight: bold;
+    border: 2px solid #12C8A0;
+    border-radius: 15px;
+}
+
+.custom-primary-outline:hover {
+    background-color: #12C8A0;      
+    color: #0F1A1F;                    
+    transform: translateY(-2px);
+    border-color: #10B490;            
+}
+
+.custom-primary-outline:focus,
+.custom-primary-outline:active {
+    background-color: #12C8A033;      
+    color: #ffffff;
+    outline: none;
+    box-shadow: 0 4px 12px #12C8A023;
+}
+
+/* Secondary Button */
+.custom-secondary-outline {
+    color: #47A6D0;
+    border-radius: 15px;
+    font-weight: bold;
+    border: 2px solid #47A6D0;
+}
+
+.custom-secondary-outline:hover { 
+    background-color: #47A6D0; 
+    color: #FFFFFF; 
+    transform: translateY(-2px);
+}
+
+/* -------------------- */
+/* IMAGES               */
+/* -------------------- */
+
+.rounded-img {
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 4px 12px #0E1A24;
+}
+
+.icon-yellow-custom {
+    color: #FFD558;
+}
+
+.icon-custom {
+    font-size: 3rem;
+}
+
+.icon-sm-custom {
+    font-size: 2rem;
+}
+
+/* -------------------- */
+/* FOOTER               */
+/* -------------------- */
+
+.custom-footer {
+    background-color: #074254;
+}
+
+.custom-footer p {
+    color: #FFD558;
+}

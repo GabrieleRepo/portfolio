@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SQL Script Viewer</title>
+
+  <!-- Collegamento al file CSS -->
+  <link rel="stylesheet" href="assets/css/travel_project_style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>SQL Script</h1>
+
+    <pre><code class="language-sql">
+-- DATA CLEANING
+ 
+-- Prima di tutto, creo una tabella countries che contiene i nomi di tutte le nazioni da utilizzare nell’analisi. Inizio confrontando le tabelle countriesregions e btscountrycodes.
+
+-- Utilizzo questo codice per confrontare i campi delle due tabelle e identificare le differenze tra le nazioni presenti.
+
+SELECT *
+FROM countriesregions c 
+FULL OUTER JOIN btscountrycodes b 
+	ON c.alpha_2 = b.code
+WHERE 
+	c.name IS NULL 
+	OR b.description IS NULL;
+
+-- Poiché la tabella countriesregions contiene più valori rispetto a btscountrycodes, copio prima tutti i record da countriesregions in countries, quindi aggiungo i valori di btscountrycodes che non sono presenti in countriesregions.
+
+CREATE TABLE countries AS (
+SELECT *
+FROM countriesregions;
+);
+
+-- Aggiungo alla tabella countries i record di btscountrycodes assenti in countriesregions.
+
+INSERT INTO countries (name, alpha_2)
+SELECT
+	description, code
+FROM btscountrycodes b 
+LEFT JOIN countriesregions c 
+	ON b.code = c.alpha_2 
+WHERE c.name IS NULL;
+
+-- Il record "Serbia and Montenegro" è già presente diviso in due voci distinte, "Serbia" e "Montenegro"; pertanto, elimino questa voce duplicata.
+
+DELETE FROM countries c 
+WHERE c.name = 'Serbia and Montenegro';
+
+-- Verifico la tabella deathspercapita per identificare eventuali nazioni mancanti o con nomi differenti rispetto a countries.
+
+SELECT d.validctrys 
+FROM countries c 
+FULL OUTER JOIN deathspercapita d 
+	ON c.name = d.validctrys 
+WHERE c.name IS NULL;
+
+-- Poiché in deathspercapita alcune nazioni sono denominate diversamente rispetto a countries, creo una tabella temporanea deaths_pc_temp con gli attributi corretti e i nomi delle nazioni uniformati. Ad esempio, "Sint Maarten" è presente in countries come "Sint Maarten (Dutch part)" e "Saint Martin (French part)"; dato che in deathspercapita è scritto in olandese, lo rinomino coerentemente in "Sint Maarten (Dutch part)".
+
+CREATE TABLE deaths_pc_temp AS (
+SELECT 
+	validctrys AS country_name,
+	ntravelers AS n_travelers,
+	ndeaths AS n_deaths,
+	percap AS pc
+FROM deathspercapita d
+WHERE validctrys <>'NA'
+);
+
+-- Procedo a correggere i nomi tramite comandi UPDATE.
+
+UPDATE deaths_pc_temp 
+SET country_name =
+	CASE country_name
+		WHEN 'Sint Maarten' THEN 'Sint Maarten (Dutch part)'
+		WHEN 'Federated States of Micronesia' THEN 'Micronesia (Federated States of)'
+		WHEN 'British Virgin Islands' THEN 'Virgin Islands (British)'
+		WHEN 'The Bahamas' THEN 'Bahamas'
+		WHEN 'Curacao' THEN 'Curaçao'
+		WHEN 'Bonaire, Sint Eustatius, and Saba' THEN 'Bonaire, Sint Eustatius and Saba'
+	END 
+WHERE country_name IN ('Sint Maarten', 'Federated States of Micronesia', 'British Virgin Islands', 'The Bahamas', 'Curacao', 'Bonaire, Sint Eustatius, and Saba');
+
+-- Ripeto lo stesso processo per la tabella sdamerican_deaths_abroad, confrontandola con countries.
+
+WITH countries_of_sdamerican_deaths_abroad AS (
+    SELECT DISTINCT country
+    FROM public.sdamerican_deaths_abroad
+    ORDER BY country
+)
+SELECT
+    coun.country,
+    c.name
+FROM 
+    countries_of_sdamerican_deaths_abroad coun 
+    LEFT JOIN countries c ON coun.country = c.name
+WHERE 
+    c.name IS NULL;
+
+-- Ho ottenuto i seguenti risultati:
+/*  
+Abania è un errore e va corretto in Albania
+Bosnia-Herzegovina con Bosnia and Herzegovina
+British Virgin Islands con Virgin Islands (British)
+Cabo Verde (formerly Cape Verde) con Cabo Verde
+Federated States of Micronesia con Micronesia (Federated States of)
+Jerusalem con Israel
+Korea con South Korea
+Kyrgyz Republic con Kyrgyzstan
+Laos con Lao People's Democratic Republic
+Macedonia con Macedonia (the former Yugoslav Republic of)
+Micronesia con Micronesia (Federated States of)
+Moldova con Moldova (Republic of)
+Monrovia con Liberia 
+Northern Ireland con United Kington
+Slovak Republic con Slovakia
+Tanzania con Tanzania, United Republic of
+Turks and Caicos con Turks and Caicos Islands
+UK con United Kingdom
+*/
+
+-- Creo una tabella temporanea cause_of_deaths_temp per correggere i dati di sdamerican_deaths_abroad.
+
+CREATE TABLE cause_of_death_temp AS (
+SELECT 
+	country AS country_name,
+	date,
+	cause_of_death AS motivation
+FROM sdamerican_deaths_abroad sda
+);
+
+UPDATE cause_of_death_temp
+SET country_name =
+	CASE country_name
+		WHEN 'Abania' THEN 'Albania'
+		WHEN 'Bosnia-Herzegovina' THEN 'Bosnia and Herzegovina'
+		WHEN 'British Virgin Islands' THEN 'Virgin Islands (British)'
+		WHEN 'Cabo Verde (formerly Cape Verde)' THEN 'Cabo Verde'
+		WHEN 'Federated States of Micronesia' THEN 'Micronesia (Federated States of)'
+		WHEN 'Jerusalem' THEN 'Israel'
+		WHEN 'Korea' THEN 'South Korea'
+		WHEN 'Kyrgyz Republic' THEN 'Kyrgyzstan'
+		WHEN 'Laos' THEN 'Lao People''s Democratic Republic'
+		WHEN 'Macedonia' THEN  'Macedonia (the former Yugoslav Republic of)'
+		WHEN 'Micronesia' THEN 'Micronesia (Federated States of)'
+		WHEN 'Moldova' THEN 'Moldova (Republic of)'
+		WHEN 'Monrovia' THEN 'Liberia' 
+		WHEN 'Northern Ireland' THEN 'United Kington'
+		WHEN 'Slovak Republic' THEN 'Slovakia'
+		WHEN 'Tanzania' THEN 'Tanzania, United Republic of'
+		WHEN 'Turks and Caicos' THEN 'Turks and Caicos Islands'
+		WHEN 'UK' THEN 'United Kingdom'
+	END 
+WHERE country_name IN ('Abania', 'Bosnia-Herzegovina', 'British Virgin Islands', 'Cabo Verde (formerly Cape Verde)', 'Federated States of Micronesia', 'Jerusalem', 'Korea', 'Kyrgyz Republic', 'Laos', 'Macedonia', 'Micronesia', 'Moldova', 'Monrovia', 'Northern Ireland', 'Slovak Republic', 'Tanzania', 'Turks and Caicos', 'UK');
+
+-- Passo all’analisi della tabella btsoriginus. Seleziono le colonne di interesse e controllo le sigle delle nazioni. Il codice mi permette di verificare che tutte le nazioni presenti in btsoriginus sono anche in countries.
+
+SELECT 
+	b.dest_country,
+	c.alpha_2 
+FROM btsoriginus b 
+LEFT JOIN countries c
+	ON b.dest_country = c.alpha_2 
+WHERE c.alpha_2 IS NULL;
+
+-- Creo una tabella temporanea destinations_temp per calcolare il numero di passeggeri statunitensi diretti verso la stessa nazione nello stesso mese e anno.
+
+CREATE TABLE destinations_temp AS (
+SELECT 
+	dest_country,
+	month,
+	year,
+	SUM(passengers) AS n_passengers
+FROM btsoriginus 
+GROUP BY dest_country, month, year
+ORDER BY dest_country, year, month
+);
+
+-- Con questo codice analizzo i nomi delle nazioni presenti in warningsranking ma assenti in countries.
+
+SELECT
+	w.sdwarnings_df_country
+FROM warningsranking w 
+FULL OUTER JOIN countries c 
+	ON w.sdwarnings_df_country = c.name
+WHERE c.name IS NULL
+
+-- Ho individuato le seguenti nazioni mancanti:
+/* 
+Cape Verde, Macedonia, Sint Maarten, Cote d'Ivoire, Tanzania, Reunion,
+Federated States of Micronesia,
+Falkland Islands,
+Serbia and Montenegro,
+Saint Helena, Ascension, and Tristan da Cunha,
+British Virgin Islands,
+The Bahamas,
+Saint Martin,
+Curacao,
+Saint Barthelemy,
+Laos,
+Brunei,
+Virgin Islands,
+The Gambia,
+Bonaire, Sint Eustatius, and Saba,
+Macau,
+Moldova
+*/
+
+-- Correggo i nomi delle nazioni creando la tabella temporanea warnings_ranking_temp, selezionando solo le colonne rilevanti da warningsranking.
+
+CREATE TABLE warnings_ranking_temp AS (
+SELECT 
+	sdwarnings_df_country AS country_name,
+	sdwarnings_df_nwarnings AS n_warnings
+FROM warningsranking w)
+
+UPDATE warnings_ranking_temp 
+SET country_name =
+	CASE country_name
+		WHEN 'Cape Verde' THEN 'Cabo Verde'
+		WHEN 'Macedonia' THEN 'Macedonia (the former Yugoslav Republic of)'
+		WHEN 'Sint Maarten' THEN 'Sint Maarten (Dutch part)'
+		WHEN 'Cote d''Ivoire' THEN 'Côte d''Ivoire'
+		WHEN 'Tanzania' THEN 'Tanzania, United Republic of'
+		WHEN 'Reunion' THEN 'Réunion'
+		WHEN 'Federated States of Micronesia' THEN 'Micronesia (Federated States of)'
+		WHEN 'Falkland Islands' THEN 'Falkland Islands (Malvinas)'
+		WHEN 'Serbia and Montenegro' THEN 'Montenegro' --Serbia è già presente 
+		WHEN 'Saint Helena, Ascension, and Tristan da Cunha' THEN 'Saint Helena, Ascension and Tristan da Cunha'
+		WHEN 'British Virgin Islands' THEN 'Virgin Islands (British)'
+		WHEN 'The Bahamas' THEN 'Bahamas'
+		WHEN 'Saint Martin' THEN 'Saint Martin (French part)'
+		WHEN 'Curacao' THEN 'Curaçao'
+		WHEN 'Saint Barthelemy' THEN 'Saint Barthélemy'
+		WHEN 'Laos' THEN 'Lao People''s Democratic Republic'
+		WHEN 'Brunei' THEN 'Brunei Darussalam'
+		WHEN 'Virgin Islands' THEN 'Virgin Islands (U.S.)'
+		WHEN 'The Gambia' THEN 'Gambia'
+		WHEN 'Bonaire, Sint Eustatius, and Saba' THEN 'Bonaire, Sint Eustatius and Saba'
+		WHEN 'Macau' THEN 'Macao'
+		WHEN 'Moldova' THEN 'Moldova (Republic of)'
+	END 
+WHERE country_name IN ('Cape Verde', 'Macedonia', 'Sint Maarten', 'Cote d''Ivoire', 'Tanzania', 'Reunion', 'Federated States of Micronesia', 'Falkland Islands', 'Serbia and Montenegro', 'Saint Helena, Ascension, and Tristan da Cunha', 'British Virgin Islands', 'The Bahamas', 'Saint Martin', 'Curacao', 'Saint Barthelemy', 'Laos', 'Brunei', 'Virgin Islands', 'The Gambia', 'Bonaire, Sint Eustatius, and Saba', 'Macau', 'Moldova')
+
+-- Rimuovo le colonne non necessarie e correggo i tipi di dati. Aggiungo anche una colonna che fungerà da chiave primaria (PK) in countries.
+
+ALTER TABLE public.countries DROP COLUMN country_code;
+ALTER TABLE public.countries DROP COLUMN iso_3166_2;
+alter table public.countries add column id SERIAL;
+ALTER TABLE public.countries ADD CONSTRAINT countries_pk PRIMARY KEY (id);
+ALTER TABLE public.cause_of_death ALTER COLUMN "date" TYPE date USING "date"::date;
+
+-- Modifico le tabelle temporanee precedentemente create sostituendo i nomi delle nazioni con la colonna country_id.
+
+CREATE TABLE deaths_pc AS (
+SELECT 
+	c.id AS country_id,
+	dp.n_travelers,
+	dp.n_deaths,
+	dp.pc 
+FROM deaths_pc_temp dp 
+LEFT JOIN countries c 
+	ON dp.country_name = c.name
+);
+
+CREATE TABLE destinations AS (
+SELECT 
+	c.id AS country_id,
+	d.month,
+	d.year,
+	d.n_passengers 
+FROM destinations_temp d 
+LEFT JOIN countries c 
+	ON d.dest_country = c.alpha_2 
+);
+
+CREATE TABLE cause_of_death AS (
+SELECT 
+	c.id AS country_id,
+	cod.date,
+	cod.motivation 
+FROM cause_of_death_temp cod 
+LEFT JOIN countries c 
+	ON cod.country_name  = c.name
+);
+
+CREATE TABLE warnings_ranking AS (
+SELECT 
+	c.id AS country_id,
+	wr.n_warnings 
+FROM warnings_ranking_temp wr 
+LEFT JOIN countries c 
+	ON wr.country_name = c.name
+);
+
+-- Dopo aver ripulito le tabelle eliminando quelle originali e temporanee, creo il diagramma ER delle tabelle residue per avviare l’analisi.
+
+ALTER TABLE public.deaths_pc ADD CONSTRAINT deaths_pc_fk FOREIGN KEY (country_id) REFERENCES public.countries(id);
+ALTER TABLE public.warnings_ranking ADD CONSTRAINT warnings_ranking_fk FOREIGN KEY (country_id) REFERENCES public.countries(id);
+ALTER TABLE public.destinations ADD CONSTRAINT destinations_fk FOREIGN KEY (country_id) REFERENCES public.countries(id);
+ALTER TABLE public.cause_of_death ADD CONSTRAINT cause_of_death_fk FOREIGN KEY (country_id) REFERENCES public.countries(id);
+
+-- DATA ANALYSIS
+
+-- Top 10 destinazioni.
+
+SELECT 
+	c.name,
+	SUM(d.n_passengers) AS total_travelers
+FROM destinations d INNER JOIN countries c 
+	ON d.country_id = c.id 
+GROUP BY c.name
+ORDER BY total_travelers DESC
+LIMIT 10;
+
+-- Top 10 continenti.
+
+SELECT 
+	c.region,
+	SUM(d.n_passengers) AS total_travelers
+FROM destinations d 
+INNER JOIN countries c 
+	ON d.country_id = c.id 
+GROUP BY c.region
+ORDER BY total_travelers DESC;
+
+-- Top 10 sub-regioni.
+
+SELECT 
+	c.sub_region,
+	SUM(d.n_passengers) AS total_travelers
+FROM destinations d 
+INNER JOIN countries c 
+	ON d.country_id = c.id 
+GROUP BY c.sub_region
+ORDER BY total_travelers DESC
+LIMIT 10;
+
+-- Calcolo della variazione percentuale del numero di viaggiatori negli anni.
+
+SELECT 
+    d.year,
+    SUM(d.n_passengers) AS total_travelers,
+    100 * (
+		SUM(d.n_passengers) - FIRST_VALUE(SUM(d.n_passengers)) OVER (
+			ORDER BY d.year ASC 
+			ROWS BETWEEN 1 PRECEDING AND current ROW
+		)
+	) / FIRST_VALUE(SUM(d.n_passengers)) OVER (
+		ORDER BY d.year ASC 
+		ROWS BETWEEN 1 PRECEDING AND current ROW
+	) AS variazione_percentuale
+FROM 
+    destinations d
+GROUP BY 
+    d.year
+ORDER BY 
+    d.year;
+
+-- Top 10 nazioni con un alto tasso di mortalità pro capite.
+
+SELECT 
+	c.name,
+	dp.n_travelers,
+	dp.n_deaths,
+	dp.pc 
+FROM countries c 
+INNER JOIN deaths_pc dp 
+	ON C.id = DP.country_id
+ORDER BY dp.pc DESC 
+LIMIT 10;
+
+-- Top 10 nazioni con un basso tasso di mortalità pro capite (dato l’alto numero, mi concentro su quelle con più turisti e più decessi).
+
+SELECT 
+	c.name,
+	dp.n_travelers,
+	dp.n_deaths,
+	dp.pc 
+FROM countries c 
+INNER JOIN deaths_pc dp 
+	ON C.id = DP.country_id
+ORDER BY 
+	dp.pc ASC, 
+	dp.n_travelers DESC, 
+	DP.n_deaths DESC
+LIMIT 10;
+
+-- Analisi delle cause di morte più comuni.
+
+SELECT 
+	cod.motivation,
+	COUNT(*) AS deaths
+FROM cause_of_death cod 
+GROUP BY cod.motivation
+ORDER BY deaths DESC 
+
+-- Dall’analisi emerge che la stessa causa di morte è spesso indicata con denominazioni diverse; pertanto, procedo alla loro standardizzazione.
+
+-- Update Auto
+UPDATE cause_of_death 
+SET motivation = 'Vehicle Accident - Auto'
+WHERE motivation LIKE '%Auto%'	
+
+-- Update Other
+UPDATE cause_of_death 
+SET motivation = 'Vehicle Accident - Other'
+WHERE motivation LIKE '%Other'	
+
+-- Update Motorcycle
+UPDATE cause_of_death 
+SET motivation = 'Vehicle Accident - Motorcycle'
+WHERE motivation LIKE '%otorcy%'
+
+-- Update Pedestrian
+UPDATE cause_of_death 
+SET motivation = 'Vehicle Accident - Pedestrian'
+WHERE motivation LIKE '%edest%'	
+
+-- Update Bus
+UPDATE cause_of_death 
+SET motivation = 'Vehicle Accident - Bus'
+WHERE motivation LIKE '%Bus'
+
+-- Update Train
+UPDATE cause_of_death 
+SET motivation = 'Vehicle Accident - Train'
+WHERE motivation LIKE '%Train'
+
+-- Update Bike
+UPDATE cause_of_death 
+SET motivation = 'Vehicle Accident - Bike'
+WHERE motivation LIKE '%bike'
+
+-- Update Other Accident
+UPDATE cause_of_death 
+SET motivation = 'Other Accident'
+WHERE motivation LIKE 'Other%'
+
+-- Update Homicide
+UPDATE cause_of_death 
+SET motivation = 'Homicide'
+WHERE motivation LIKE '%omicide'
+
+-- Eseguo nuovamente il codice precedente per identificare le cause di morte più frequenti.
+
+-- Cause di morte più frequenti nelle 10 nazioni con il tasso di mortalità pro capite più elevato.
+
+SELECT
+	c.name,
+	cod.motivation,
+	COUNT(*) AS counter
+FROM deaths_pc dp 
+INNER JOIN cause_of_death cod 
+	ON dp.country_id = cod.country_id 
+INNER JOIN countries c 
+	ON c.id = dp.country_id 
+WHERE dp.country_id IN (
+	SELECT 
+		dp.country_id 
+	FROM deaths_pc dp 
+	ORDER BY dp.pc DESC 
+	LIMIT 10
+	)
+GROUP BY 
+	c.name, 
+	cod.motivation 
+ORDER BY 
+	c.name, counter DESC;
+
+-- Top 10 nazioni in base al numero di avvisi di viaggio.
+
+SELECT 
+	c.name,
+	n_warnings 
+FROM warnings_ranking wr 
+INNER JOIN countries c 
+	ON wr.country_id = c.id 
+LIMIT 10;
+
+-- Creo una tabella contenente i nomi delle nazioni, il ranking basato sul tasso di mortalità pro capite, il ranking relativo agli avvisi di viaggio e un ranking finale che integra entrambi i criteri.
+
+WITH pc_ranking AS (
+	SELECT 
+		country_id,
+		pc,
+		RANK() OVER (
+			ORDER BY pc DESC) AS ranking_pc
+	FROM deaths_pc
+), 
+warning_ranking AS (
+	SELECT 
+		country_id,
+		n_warnings,
+		RANK() OVER (
+			ORDER BY n_warnings DESC
+		) AS ranking_warning
+	FROM warnings_ranking
+)
+SELECT 
+	c.name,
+	pc_ranking.ranking_pc,
+	warning_ranking.ranking_warning,
+	RANK() OVER (
+		ORDER BY pc_ranking.ranking_pc + warning_ranking.ranking_warning
+	) AS final_rank
+FROM pc_ranking 
+INNER JOIN warning_ranking 
+	ON pc_ranking.country_id = warning_ranking.country_id 
+INNER JOIN countries c 
+	ON c.id = pc_ranking.country_id;
+    </code></pre>
+  </div>
+
+  <!-- Libreria Highlight.js per evidenziare la sintassi -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

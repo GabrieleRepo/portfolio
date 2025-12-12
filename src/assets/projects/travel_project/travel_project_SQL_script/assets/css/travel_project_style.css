@@ -1,0 +1,45 @@
+body {
+  background-color: #282a36;
+  color: #f8f8f2;
+  font-family: 'Fira Code', Consolas, Monaco, 'Courier New', monospace;
+  padding: 2rem;
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-width: 1000px;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+h1 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #50fa7b;
+}
+
+pre {
+  background-color: #44475a;
+  border-radius: 8px;
+  padding: 1.5rem;
+  font-size: 1rem;
+  overflow-x: auto;
+  box-shadow: 0 0 15px rgba(80, 250, 123, 0.2);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.hljs-comment {
+  color: #50fa7b !important; /* verde */
+  background-color: transparent;
+  padding: 0;
+  font-style: italic;
+}
+
+.hljs-keyword {
+  color: #ff79c6 !important; /* rosa acceso */
+  font-weight: bold;
+}
+

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriele Zenobi - Portfolio</title>
+    <!-- BOOTSTRAP CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/master.css">
+    <!-- Icons: Bootstrap + favicon -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="shortcut icon" href="assets/img/icons/favicon.png" type="image/x-icon">
+</head>
+<body>
+   
+    <!--NAVBAR + OFFCANVAS-->
+    <nav id="navbar" class="navbar fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#hero"><strong>gabriele-zenobi@portfolio:<span class="accent-text">~#</span></strong></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <i class="bi bi-list icon-yellow-custom icon-sm-custom"></i>
+            </button>
+            <!--OFFCANVAS-->
+            <div class="offcanvas offcanvas-end custom-offcanvas" data-bs-scroll="true" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title fw-bold" id="offcanvasNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-theme="dark" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="#hero">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About Me</a>
+                        </li>
+                       <li class="nav-item">
+                            <a class="nav-link" href="#skills">Skills</a>
+                        </li>
+                       <li class="nav-item">
+                            <a class="nav-link" href="#education">Education</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#certifications">Certifications</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#projects" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Projects
+                            </a>
+                            <ul class="dropdown-menu text-center">
+                                <li><a class="dropdown-item" href="#gather">Gather Forum</a></li>
+                                <li><a class="dropdown-item" href="#library">Library Management System</a></li>
+                                <li><a class="dropdown-item" href="#fetal_classification">Fetal Health Classification</a></li>
+                                <li><a class="dropdown-item" href="#diabetes">Diabetes Progression</a></li>
+                                <li><a class="dropdown-item" href="#food">Sustainable Food Production</a></li>
+                                <li><a class="dropdown-item" href="#file_organizer">File Organizer</a></li>
+                                <li><a class="dropdown-item" href="#clothing">Second Hand Clothing Marketplace</a></li>
+                                <li><a class="dropdown-item" href="#netflix">Netflix Catalog Analysis</a></li>
+                                <li><a class="dropdown-item" href="#google_play_store">Google Play Store Analysis</a></li>
+                                <li><a class="dropdown-item" href="#travel">Traveller Risk Assessment</a></li>
+                            </ul>
+                        </li>
+                       <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <!-- HERO SECTION -->
+    <section id="hero" class="custom-header">
+        <div class="px-4 py-5 my-5 text-center">
+            <h1 class="display-5 fw-bold">Hello World,</h1>
+            <h3 class="fw-bold mb-4">my name is <span class="accent-text">Gabriele Zenobi</span>.</h3>
+            <div class="col-lg-6 mx-auto">
+                <p class="lead mb-4">
+                    Welcome to my Portfolio! Here you’ll find a selection of my work, covering <span class="highlighted">data analysis</span> and <span class="highlighted">data science</span>, <span class="highlighted">Python</span> programming, and <span class="highlighted">web development</span>. Each project reflects my journey and what I am passionate about.
+                </p>
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                    <a
+                        class="btn custom-primary btn-lg px-4 gap-3"
+                        href="#projects"
+                        role="button"
+                        >View My Work</a
+                    >
+                    <a
+                        class="btn custom-secondary-outline btn-lg px-4"
+                        href="#contact"
+                        role="button"
+                        >Get in Touch</a
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- ABOUT SECTION + PICTURE -->
+    <section id="about" class="px-3 py-3 py-sm-5">
+        <div class="container">
+            <div class="text-left">
+                <div class="row flex-column-reverse flex-xl-row align-items-center">
+                    <div class="col-xl-7 px-0">
+                        <div class="blue-rounded-block mb-4">
+                            <h2 class="fw-bold mb-4 pt-0 pt-sm-2">About Me</h2>
+
+                            <p class="lead text-dark-mode">
+                                I am an Italian graduate with a Bachelor's Degree in Biomedical Engineering, passionate about <span class="highlighted">data</span>, <span class="highlighted">software development</span>, and technology. <br>
+                                Although my academic background is rooted in engineering and healthcare, my journey in tech is largely <span class="highlighted">self-taught</span>, a path that has shaped my ability to adapt quickly, remain curious, and stay up-to-date with modern tools. <br>
+                                I enjoy delving into problems and occasionally falling down the rabbit hole, without losing sight of the bigger picture. That mix of curiosity and focus enables me to transform insights and workflows into practical, usable tools and applications. <br>
+                                Curious to know more? GREAT! Let's have a chat. I am always interested in discussing new projects and innovative ideas with like-minded individuals. <br>
+                                Feel free to <span class="highlighted">contact me</span> via email or connect with me on LinkedIn.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-10 col-xl-5 px-0 mb-4 mb-xl-0">
+                        <img src="https://res.cloudinary.com/dslwup9j6/image/upload/f_webp/v1765446921/profile_eliier.png" class="d-block mx-auto img-fluid rounded-img" alt="Profile picture" width="400" height="400" loading="lazy" oncontextmenu="return false;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-3 py-sm-5">
+        <div class="container">
+            <div class="row">
+                <div class="px-3 offset-xl-1 col-xl-10">
+                    <div class="blue-rounded-block">
+                        <h2 class="fw-bold text-center mt-2">Skills</h2>
+                        <hr class="mx-auto mb-4 section-divider">
+
+                        <!-- GRID CARDS -->
+                        <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                            <div class="col">
+                                <div class="card h-100 blue-inner-card">
+                                    <div class="card-body px-0">
+                                        <h5 class="fw-bold text-center mb-4">Software Development</h5>
+                                        <div class="d-flex flex-wrap align-items-center justify-content-center column-gap-5 column-gap-md-4 row-gap-4"> 
+                                            <div class="d-flex flex-column align-items-center"> 
+                                                <img class="d-block mb-2" src="assets/img/skills/python.png" alt="Python logo" width="72" height="72" loading="lazy"> 
+                                                <span class="text-dark-mode ">Python</span> 
+                                            </div>
+                                            <div class="d-flex flex-column align-items-center"> 
+                                                <img class="d-block mb-2" src="assets/img/skills/git.png" alt="Git logo" width="72" height="72" loading="lazy"> 
+                                                <span class="text-dark-mode">Git</span> 
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100 blue-inner-card">
+                                    <div class="card-body px-0">
+                                        <h5 class="fw-bold text-center mb-4">Web Development</h5>
+                                        <div class="d-flex flex-wrap align-items-center justify-content-center column-gap-5 column-gap-md-4 row-gap-4">
+                                            <div class="d-flex flex-column align-items-center"> 
+                                                <img class="d-block mb-2" src="assets/img/skills/HTML5.png" alt="HTML logo" width="72" height="72" loading="lazy"> 
+                                                <span class="text-dark-mode">HTML</span> 
+                                            </div>
+                                            <div class="d-flex flex-column align-items-center">
+                                                <img class="d-block mb-2" src="assets/img/skills/CSS3.png" alt="CSS logo" width="72" height="72" loading="lazy">
+                                                <span class="text-dark-mode">CSS</span> 
+                                            </div>
+                                            <div class="d-flex flex-column align-items-center">
+                                                <img class="d-block mb-2" src="assets/img/skills/bootstrap.png" alt="Bootstrap logo" width="72" height="72" loading="lazy">
+                                                <span class="text-dark-mode">Bootstrap 5</span> 
+                                            </div>
+                                            <div class="d-flex flex-column align-items-center">
+                                                <img class="d-block mb-2" src="assets/img/skills/django.svg" alt="Django logo" width="72" height="72" loading="lazy">
+                                                <span class="text-dark-mode">Django</span> 
+                                            </div> 
+                                        </div>          
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CARD -->
+                        <div class="card blue-inner-card">
+                            <div class="card-body px-0">
+                                <h5 class="fw-bold text-center mb-4">Data Analysis & Data Science</h5>
+                                <div class="d-flex flex-wrap align-items-center justify-content-center column-gap-5 column-gap-md-4 row-gap-4">
+                                    <div class="d-flex flex-column align-items-center">
+                                        <img class="d-block mb-2" src="assets/img/skills/postgre.png" alt="SQL logo" width="72" height="72" loading="lazy"> 
+                                        <span class="text-dark-mode">SQL</span> 
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center">
+                                        <img class="d-block mb-2" src="assets/img/skills/tableau.png" alt="Tableau logo" width="72" height="72" loading="lazy"> 
+                                        <span class="text-dark-mode">Tableau</span> 
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center">
+                                        <img class="d-block mb-2" src="assets/img/skills/Pandas.png" alt="Pandas logo" width="72" height="72" loading="lazy"> 
+                                        <span class="text-dark-mode">Pandas</span> 
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center">
+                                        <img class="d-block mb-2" src="assets/img/skills/NumPy.png" alt="Numpy logo" width="72" height="72" loading="lazy"> 
+                                        <span class="text-dark-mode">Numpy</span> 
+                                    </div> 
+                                    <div class="d-flex flex-column align-items-center">
+                                        <img class="d-block mb-2" src="assets/img/skills/Matplotlib.png" alt="Matplotlib logo" width="72" height="72" loading="lazy"> 
+                                        <span class="text-dark-mode">Matplotlib</span> 
+                                    </div> 
+                                    <div class="d-flex flex-column align-items-center">
+                                        <img class="d-block mb-2" src="assets/img/skills/seaborn.svg" alt="Seaborn logo" width="72" height="72" loading="lazy"> 
+                                        <span class="text-dark-mode">Seaborn</span> 
+                                    </div>
+                                    <div class="d-flex flex-column align-items-center">
+                                        <img class="d-block mb-2" src="assets/img/skills/Jupyter.png" alt="Jupyter logo" width="72" height="72" loading="lazy"> 
+                                        <span class="text-dark-mode">Jupyter</span> 
+                                    </div> 
+                                    <div class="d-flex flex-column align-items-center">
+                                        <img class="d-block mb-2" src="assets/img/skills/scikit-learn.png" alt="scikit-learn logo" width="72" height="72" loading="lazy"> 
+                                        <span class="text-dark-mode">scikit-learn</span> 
+                                    </div> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="py-3 py-sm-5 mx-3">
+        <div class="container">
+            <div class="row">
+                <div class="px-0 offset-xl-1 col-xl-10">
+                    <div class="container blue-rounded-block">
+                        <h2 class="fw-bold mb-4 pt-0 pt-sm-2">Education</h2>
+
+                        <!-- CARD -->
+                        <div class="card blue-inner-card pb-0 px-0">
+                            <div class="card-body px-4 pt-2">
+                                <div class="row align-items-start">
+                                    <div class="col-12 col-md-9">
+                                        <h5 class="fw-bold">Bachelor of Science (BSc) in Biomedical Engineering</h5>
+                                        <h6 class="fw-bold accent-text">Università Politecnica delle Marche</h6>
+                                        <p class="text-dark-mode fst-italic">Thesis: Neonatal Electrocardiography: P-Wave Evaluation</p>
+                                    </div>
+                                    <div class="col-12 col-md-3 text-md-end d-none d-md-block">
+                                        <p class="text-dark-mode ">Sep 2014 - Jul 2018</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card footer (mobile only) -->
+                            <div class="card-footer px-4 d-block d-md-none">
+                                <small class="text-white">Sep 2014 - Jul 2018</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    
+    <!--CERTIFICATIONS SECTION-->
+    <section id="certifications" class="py-3 py-sm-5 mx-3">
+        <div class="container blue-rounded-block">
+            <h2 class="fw-bold text-center mt-2">Certifications</h2>
+            <hr class="mx-auto mb-4 section-divider">
+
+            <!-- GRID CARDS -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card h-100 blue-inner-card pb-0 px-0">
+                        <div class="card-body px-4 pt-2">
+                            <h5 class="card-title fw-bold">Master in Data Science</h5>
+                            <p class="card-text text-dark-mode">start2impact</p>
+                            <div class="d-grid gap-2 d-md-flex justify-content-end">
+                                <a class="btn custom-primary-outline" href="assets/pdf/Master_Data_Science_Certificate_Gabriele_Zenobi.pdf" role="button">View</a>
+                            </div>
+                        </div>
+                        <div class="card-footer px-4">
+                            <small class="text-white">Jan 2024 - Feb 2025</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 blue-inner-card pb-0 px-0">
+                        <div class="card-body px-4 pt-2">
+                            <h5 class="card-title fw-bold">Master in Data Analysis</h5>
+                            <p class="card-text text-dark-mode">start2impact</p>
+                            <div class="d-grid gap-2 d-md-flex justify-content-end">
+                                <a class="btn custom-primary-outline" href="assets/pdf/Master_Data_Analysis_Certificate_Gabriele_Zenobi.pdf" role="button">View</a>
+                            </div>                            
+                        </div>
+                        <div class="card-footer px-4">
+                            <small class="text-white">Feb 2023 - Dec 2023</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 blue-inner-card pb-0 px-0">
+                        <div class="card-body px-4 pt-2">
+                            <h5 class="card-title fw-bold">SQL Basics for Data Science Specialization</h5>
+                            <p class="card-text text-dark-mode">University of California, Davis - Coursera</p>
+                            <div class="d-grid gap-2 d-md-flex justify-content-end">
+                                <a class="btn custom-primary-outline" href="https://coursera.org/share/d87cc0ca38a782e607661e4520189e39" role="button">View</a>
+                            </div>                            
+                        </div>
+                        <div class="card-footer px-4">
+                            <small class="text-white">Jan 2023</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 blue-inner-card pb-0 px-0">
+                        <div class="card-body px-4 pt-2">
+                            <h5 class="card-title fw-bold">Google Data Analytics Professional Certificate</h5>
+                            <p class="card-text text-dark-mode">Google - Coursera</p>
+                            <div class="d-grid gap-2 d-md-flex justify-content-end">
+                                <a class="btn custom-primary-outline" href="https://coursera.org/share/8eedbbec501f986212ea3dcae8853ce1" role="button">View</a>
+                            </div>                            
+                        </div>
+                        <div class="card-footer px-4">
+                            <small class="text-white">Oct 2022</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 blue-inner-card pb-0 px-0">
+                        <div class="card-body px-4 pt-2">
+                            <h5 class="card-title fw-bold">Image Processing with MATLAB</h5>
+                            <p class="card-text text-dark-mode">MathWorks</p>
+                            <div class="d-grid gap-2 d-md-flex justify-content-end">
+                                <a class="btn custom-primary-outline" href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=b12d8b7d-9633-4ce5-b3ba-520490219ab5&" role="button">View</a>
+                            </div>                            
+                        </div>
+                        <div class="card-footer px-4">
+                            <small class="text-white">Feb 2022</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 blue-inner-card pb-0 px-0">
+                        <div class="card-body px-4 pt-2">
+                            <h5 class="card-title fw-bold">Signal Processing with MATLAB</h5>
+                            <p class="card-text text-dark-mode">MathWorks</p>
+                            <div class="d-grid gap-2 d-md-flex justify-content-end">
+                                <a class="btn custom-primary-outline" href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=f7781c08-61d6-44ba-a49e-8957499d3745&" role="button">View</a>
+                            </div>                            
+                        </div>
+                        <div class="card-footer px-4">
+                            <small class="text-white">Feb 2022</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 blue-inner-card pb-0 px-0">
+                        <div class="card-body px-4 pt-2">
+                            <h5 class="card-title fw-bold">Deep Learning with MATLAB</h5>
+                            <p class="card-text text-dark-mode">MathWorks</p>
+                            <div class="d-grid gap-2 d-md-flex justify-content-end">
+                                <a class="btn custom-primary-outline" href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=5ee03c97-e140-421b-9303-26cfdf3a88d4&" role="button">View</a>
+                            </div>                            
+                        </div>
+                        <div class="card-footer px-4">
+                            <small class="text-white">Jan 2022</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 blue-inner-card pb-0 px-0">
+                        <div class="card-body px-4 pt-2">
+                            <h5 class="card-title fw-bold">Machine Learning with MATLAB</h5>
+                            <p class="card-text text-dark-mode">MathWorks</p>
+                            <div class="d-grid gap-2 d-md-flex justify-content-end">
+                                <a class="btn custom-primary-outline" href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=a9d35c15-7dce-41a1-930f-2a7503cac7b2&" role="button">View</a>
+                            </div>                            
+                        </div>
+                        <div class="card-footer px-4">
+                            <small class="text-white">Dec 2021</small>
+                        </div>
+                    </div>
+                </div>
+            </div>    
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-3 py-sm-5 mx-3">
+        <div class="container blue-rounded-block">
+            <div>
+                <h2 class="fw-bold text-center mt-2">Projects</h2>
+                <hr class="mx-auto mb-4 section-divider">
+            </div>
+            <!-- GRID CARDS -->
+            <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-3 g-3">
+                <div class="col mb-3" id="gather">
+                    <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
+                        <a href="https://github.com/GabrieleRepo/gather-forum">
+                            <img src="assets/img/projects/gather.png" class="card-img-top" alt="Gather forum cover image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Gather Forum</h5>
+                            <p class="card-text text-dark-mode">
+                                Development of a forum with multiple thematic sections, where users can start new discussions and contribute to existing threads. Users can register and log in, recover their password via email, use the search functionality, and access their profile to view specific information. Forum posts have pagination for better navigation. <br>
+                                The backend is built with Python and Django, while the frontend uses Bootstrap for a clean and responsive UI.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a type="button" class="btn btn-sm custom-primary-outline" href="https://github.com/GabrieleRepo/gather-forum">Learn More</a>
+                                </div>
+                                <span class="badge rounded-pill bg-primary">Web Development</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col mb-3" id="library">
+                    <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
+                        <a href="assets/projects/library_management_system/library.html">
+                            <img src="assets/img/projects/library.png" class="card-img-top" alt="Library project cover image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Library Management System</h5>
+                            <p class="card-text text-dark-mode">
+                                A command-line program that simulates the behavior of a digital library.
+                                Administrators can manage the entire catalog by adding, updating, or removing books and magazines. Users can authenticate through a login system and perform typical library operations such as borrowing and returning items. <br>
+                                The application is written entirely in Python, focusing on object-oriented programming (OOP).
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a type="button" class="btn btn-sm custom-primary-outline" href="assets/projects/library_management_system/library.html">Learn More</a>
+                                </div>
+                                <span class="badge rounded-pill bg-success">Software Development</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col mb-3" id="fetal_classification">
+                    <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
+                        <a href="assets/projects/fetal_health_classification/fetal_health_classification_project.html">
+                            <img src="assets/img/projects/fetal_health.png" class="card-img-top" alt="Fetal Health Classification project cover image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Fetal Health Classification</h5>
+                            <p class="card-text text-dark-mode">
+                                Developed and optimized machine-learning models to classify fetal health (normal, suspicious, pathological) using Cardiotocogram (CTG) data. The project focused on understanding the dataset, performing basic preprocessing, and comparing simple models such as Random Forest, KNN, and Logistic Regression. While primarily educational, it highlights how CTG analysis supports early detection of fetal distress and aligns with the UN Sustainable Development Goals related to maternal and child health.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a type="button" class="btn btn-sm custom-primary-outline" href="assets/projects/fetal_health_classification/fetal_health_classification_project.html">Learn More</a>
+                                </div>
+                                <span class="badge rounded-pill bg-warning text-dark">Data Analysis & Data Science</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col mb-3" id="diabetes">
+                    <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
+                        <a href="assets/projects/diabetes_regression/diabetes_regression_project.html">
+                            <img src="assets/img/projects/diabetes_ML.png" class="card-img-top" alt="Diabetes Progression project cover image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Diabetes Progression: Analysis and Prediction</h5>
+                            <p class="card-text text-dark-mode">
+                                The number of people affected by diabetes has been increasing rapidly in recent years, making it a critical phenomenon to study. In this project, I analyzed a patient information dataset and trained a machine learning model to predict a quantitative measure of disease progression one year after the initial assessment.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a type="button" class="btn btn-sm custom-primary-outline" href="assets/projects/diabetes_regression/diabetes_regression_project.html">Learn More</a>
+                                </div>
+                                <span class="badge rounded-pill bg-warning text-dark">Data Analysis & Data Science</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col mb-3" id="food">
+                    <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
+                        <a href="assets/projects/food_production_analysis/food_production_project.html">
+                            <img src="assets/img/projects/food_data_man&viz.png" class="card-img-top" alt="Diabetes Progression project cover image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Sustainable Food Production Analysis</h5>
+                            <p class="card-text text-dark-mode">
+                                I analyzed the environmental impact of global food and feed production and distribution. Using Python for data manipulation and Plotly Express for creating interactive graphs and maps, I visualized key insights to support informed decision-making in sustainable food systems.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a type="button" class="btn btn-sm custom-primary-outline" href="assets/projects/food_production_analysis/food_production_project.html">Learn More</a>
+                                </div>
+                                <span class="badge rounded-pill bg-warning text-dark">Data Analysis & Data Science</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col mb-3" id="file_organizer">
+                    <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
+                        <a href="assets/projects/file_organizer/file_organizer_project.html">
+                            <img src="assets/img/projects/file_organizer.png" class="card-img-top" alt="File Organizer project cover image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">File Organizer</h5>
+                            <p class="card-text text-dark-mode">
+                                I developed a Python script with a CLI interface and a Jupyter Notebook to sort files based on their format. I also processed images with Numpy and summarized their relevant information into a table.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a type="button" class="btn btn-sm custom-primary-outline" href="assets/projects/file_organizer/file_organizer_project.html">Learn More</a>
+                                </div>
+                                <span class="badge rounded-pill bg-success">Software Development</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col mb-3" id="clothing">
+                    <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
+                        <a href="assets/projects/fashion_analysis/presentation/Progetto_finale_Data_Analysis_Fashion_Gabriele_Zenobi.pdf">
+                            <img src="assets/img/projects/Fashion.png" class="card-img-top" alt="Clothing Marketplace project cover image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Second Hand Clothing Marketplace Analysis</h5>
+                            <p class="card-text text-dark-mode">
+                                I performed a detailed analysis of a dataset from a second-hand clothing marketplace using Python and its libraries, including Pandas, Seaborn, and Matplotlib. I created interactive and concise dashboards using data visualizations in Tableau to display sales and present clear and actionable insights.
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a type="button" class="btn btn-sm custom-primary-outline" href="assets/projects/fashion_analysis/presentation/Progetto_finale_Data_Analysis_Fashion_Gabriele_Zenobi.pdf">Learn More</a>
+                                </div>
+                                <span class="badge rounded-pill bg-warning text-dark">Data Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col mb-3" id="netflix">
+                    <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
+                        <a href="https://github.com/GabrieleRepo/Start2Impact/raw/main/Data%20Analysis/Tableau_data_visualization/presentation/Progetto_Netflix_Tableau_Gabriele_Zenobi.pdf">
+                            <img src="assets/img/projects/Netflix.png" class="card-img-top" alt="Netflix Catalog project cover image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Netflix Catalog Analysis</h5>
+                            <p class="card-text text-dark-mode">
+                                I used Tableau to create interactive and dynamic reports for analyzing the Netflix catalog and to propose a show that promotes values of inclusivity, empowerment, or themes with social and environmental impact.
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a type="button" class="btn btn-sm custom-primary-outline" href="https://github.com/GabrieleRepo/Start2Impact/raw/main/Data%20Analysis/Tableau_data_visualization/presentation/Progetto_Netflix_Tableau_Gabriele_Zenobi.pdf">Learn More</a>
+                                </div>
+                                <span class="badge rounded-pill bg-warning text-dark">Data Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col mb-3" id="google_play_store">
+                    <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
+                        <a href="assets/projects/google_play_store_analysis/google_play_store_project.html">
+                            <img src="assets/img/projects/Playstore.png" class="card-img-top" alt="Google Play Store project cover image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Google Play Store Analysis</h5>
+                            <p class="card-text text-dark-mode">
+                                I analyzed the Google Play Store dataset to identify the most suitable category for app development. I utilized Python for dataset manipulation, exploratory data analysis (EDA), data cleaning, and visualization creation.
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a type="button" class="btn btn-sm custom-primary-outline" href="assets/projects/google_play_store_analysis/google_play_store_project.html">Learn More</a>
+                                </div>
+                                <span class="badge rounded-pill bg-warning text-dark">Data Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col mb-3" id="travel">
+                    <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
+                        <a href="assets/projects/travel_project/Progetto_SQL_Travel_Gabriele_Zenobi.pdf">
+                            <img src="assets/img/projects/SQL.png" class="card-img-top" alt="Travel project cover image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Traveller Risk Assessment</h5>
+                            <p class="card-text text-dark-mode">
+                                I created a database comprising five tables from 13 CSV files containing travel data about US citizens, cleaning it to remove irrelevant information and streamline analysis. I identified 7 key questions to promote safer and more informed travel and handled them by composing SQL queries to extract data, utilizing join and window functions.
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a type="button" class="btn btn-sm custom-primary-outline" href="assets/projects/travel_project/Progetto_SQL_Travel_Gabriele_Zenobi.pdf">Learn More</a>
+                                </div>
+                                <span class="badge rounded-pill bg-warning text-dark">Data Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!--CONTACTS SECTION -->
+    <section id="contact" class="pt-3 pt-sm-5 pb-3 pb-sm-3 mx-3">
+        <div class="container blue-rounded-block"> 
+            <h2 class="fw-bold text-center mt-2">Contact</h2>
+            <hr class="mx-auto mb-4 section-divider">
+
+            <!--GRID CARDS-->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                <div class="col">
+                    <div class="card h-100 blue-inner-card">
+                        <div class="card-body text-center px-0 py-0">
+                            <i class="bi bi-house-door icon-yellow-custom icon-custom"></i>
+                            <h5 class="card-title">Location</h5>
+                            <p class="card-text text-dark-mode">Ancona, Marche, Italy</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 blue-inner-card">
+                        <div class="card-body text-center px-0 py-0">
+                            <i class="bi bi-envelope icon-yellow-custom icon-custom"></i>
+
+                            <h5 class="card-title">Email</h5>
+                            <p class="card-text text-dark-mode">gabriele.zenobi@outlook.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 blue-inner-card">
+                        <a href="https://github.com/GabrieleRepo">
+                            <div class="card-body text-center px-0 py-0">
+                                <i class="bi bi-github icon-yellow-custom icon-custom"></i>
+                                <h5 class="card-title">GitHub</h5>
+                                <p class="card-text text-dark-mode">GabrieleRepo</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 blue-inner-card">
+                        <a href="https://www.linkedin.com/in/gabriele-zenobi">
+                            <div class="card-body text-center px-0 py-0">
+                                <i class="bi bi-linkedin icon-yellow-custom icon-custom"></i>
+                                <h5 class="card-title">LinkedIn</h5>
+                                <p class="card-text text-dark-mode">gabriele-zenobi</p>
+                            </div>
+                        </a>
+                    </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!--FOOTER-->
+    <section id="footer" class="custom-footer">
+        <div class="container">
+            <footer class="d-flex flex-wrap justify-content-between align-items-center py-3"> 
+                <div class="col-md-4 d-flex align-items-center"> 
+                    <span class="text-body-secondary"><p class="my-2">Made by Gabriele Zenobi · © 2025</p></span> 
+                </div> 
+                
+                <ul class="nav col-md-4 justify-content-end list-unstyled d-flex"> 
+                    <li class="ms-3">
+                        <a class="text-body-secondary" href="#hero" aria-label="GitHub">
+                            <i class="bi bi-arrow-up-circle-fill icon-yellow-custom icon-sm-custom"></i>
+                        </a>
+                    </li>
+                </ul> 
+            </footer> 
+        </div>
+    </section>
+
+
+    <!-- BOOTSTRAP JS -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

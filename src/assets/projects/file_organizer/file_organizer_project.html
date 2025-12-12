@@ -1,0 +1,181 @@
+<html><head><style>body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+h1, h2, h3, h4 {
+  color: #2c3e50;
+  margin-top: 2rem;
+  border-bottom: 2px solid #eaecef;
+  padding-bottom: 0.3rem;
+}
+
+code {
+  background-color: #f3f3f3;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+pre {
+  background-color: #2d2d2d;
+  color: #f8f8f2;
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: 6px;
+}
+
+pre code {
+  background: none; /* Rimuove lo sfondo bianco del codice all'interno dei blocchi pre */
+  color: inherit;   /* Usa lo stesso colore del blocco padre */
+  padding-left: 0 !important;
+  text-indent: 0 !important;
+  margin-left: 0 !important;
+}
+
+a {
+  color: #007acc;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+ul, ol {
+  padding-left: 2rem;
+}
+
+blockquote {
+  border-left: 4px solid #ccc;
+  padding-left: 1rem;
+  color: #666;
+  font-style: italic;
+  background-color: #f0f0f0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+th, td {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+}
+th {
+  background-color: #eaeaea;
+}
+
+</style></head><body><h1 id="file-organizer-with-python-and-numpy">File Organizer with Python and Numpy</h1>
+<p>Hi! I&#39;m <strong>Gabriele Zenobi</strong>, and this is my resolution of the file organizer project for the Python and NumPy course on start2impact. The project requires developing scripts for managing different file types. It&#39;s divided into three steps. The solutions for the first and third steps are inside the Jupyter Notebook <a href="./resolution/fileorganizer.html">fileorganizer</a>, while the second step&#39;s solution is the Python Script named <a href="./resolution/addfile.py">addfile</a>.</p>
+<p><strong>Corrected on 26/04/2024.  Exceeded with 500/500</strong>.</p>
+<h2 id="step-1">Step 1</h2>
+<p>Create a script to iterate alphabetically through the files inside the files folder and, for each file, move it into the right subfolder (e.g. an image file with &quot;.png&quot; extension will be moved into the image folder). If the subfolder does not exist, the script will automatically create it.</p>
+<p>Inside the loop, the script must print information about each file: name, type,and dimension (in bytes). Also, keep track of moved files inside a recap.csv file. This is the desired output:</p>
+<pre><code>bw <span class="hljs-built_in">type</span>:<span class="hljs-built_in">image</span> <span class="hljs-built_in">size</span>:<span class="hljs-number">94926</span>B
+hello <span class="hljs-built_in">type</span>:doc <span class="hljs-built_in">size</span>:<span class="hljs-number">12</span>B
+Daffodil <span class="hljs-built_in">type</span>:<span class="hljs-built_in">image</span> <span class="hljs-built_in">size</span>:<span class="hljs-number">24657</span>B
+eclipse <span class="hljs-built_in">type</span>:<span class="hljs-built_in">image</span> <span class="hljs-built_in">size</span>:<span class="hljs-number">64243</span>B
+foo <span class="hljs-built_in">type</span>:doc <span class="hljs-built_in">size</span>:<span class="hljs-number">8299</span>B
+song1 <span class="hljs-built_in">type</span>:audio <span class="hljs-built_in">size</span>:<span class="hljs-number">1087849</span>B
+song2 <span class="hljs-built_in">type</span>:audio <span class="hljs-built_in">size</span>:<span class="hljs-number">764176</span>B
+trump <span class="hljs-built_in">type</span>:<span class="hljs-built_in">image</span> <span class="hljs-built_in">size</span>:<span class="hljs-number">10195</span>B
+</code></pre><p>The final structure of the files folder should be:</p>
+<pre><code>    -<span class="ruby"> files                       
+</span>        -<span class="ruby"> audio
+</span>            -<span class="ruby"> song1.mp3
+</span>            -<span class="ruby"> song2.mp3
+</span>        -<span class="ruby"> doc
+</span>            -<span class="ruby"> ciao.txt
+</span>            -<span class="ruby"> foo.odt
+</span>        -<span class="ruby"> image
+</span>            -<span class="ruby"> bw.png
+</span>            -<span class="ruby"> Daffodil.jpg
+</span>            -<span class="ruby"> eclipse.png
+</span>            -<span class="ruby"> trump.jpeg    
+</span>        -<span class="ruby"> recap.csv</span>
+</code></pre><p><strong>WARNING</strong>: each time you run the script, you want to move files into the right subfolders without overwriting previous subfolders, files, and the recap.csv file.</p>
+<h2 id="step-2">Step 2</h2>
+<p>Create an <em>addfile.py</em> file with a command-line interface (CLI). The purpose of this file is similar to the script created in Step 1. However, in this case, the user must specify a single file to move, including its extension, in the command prompt. If the program does not find the input file in the files directory, it notifies the user.</p>
+<p>Example of script usage:</p>
+<ol>
+<br>
+  <li>
+    You should have a &quot;files&quot; folder filled with files of different extensions, like this:
+<br>
+<br>
+    <img src="./images_readme/1.png">
+  </li>
+  <br>
+  <li>
+    Ensure you have the &quot;files&quot; folder containing the files to move, and the addfile.py file in the same directory before executing the code.
+    <br>
+    <br>
+    <img src="./images_readme/2.png">
+  </li>
+  <br>
+  <li>
+    Open the terminal in the directory where the Python script and the &quot;files&quot; folder are located and enter the following command:
+    <br>
+    <br>
+    <img src="./images_readme/3.png">
+    <br>
+    <br>
+    In this way, you acquire information on how to use the Python script and which files you can provide as input to the script. 
+  </li>
+  <br>
+  <li>
+    Type the file name you want to move from the list given above. You should see something like this:
+  <br>
+  <br>
+    <img src="./images_readme/4.1.png">
+    <br>
+    <br>
+    ATTENTION! If you provide an input file that is not present inside the &quot;files&quot; folder, you will receive a message like this:
+    <br>
+    <br>
+    <img src="./images_readme/4.2.png">
+  </li>
+  <br>
+  <li>
+    Final result:
+  <br>
+  <br>
+    <img src="./images_readme/5.1.png">
+    <br>
+    <br>
+    <img src="./images_readme/5.2.png">
+    <br>
+    <br>
+    <img src="./images_readme/5.3.png">
+  </li>
+
+</ol>
+
+<h2 id="step-3">Step 3</h2>
+<p>A grayscale image consists of a single color channel, while an RGB image has three, and an RGBA image has four, the last of which is referred to as the alpha channel.</p>
+<p>Write a script to iterate through the files in the &quot;image&quot; folder created during Step 1 and construct a summary table. In addition to the filename, the table should include:</p>
+<ul>
+<li>Image height and width in pixels.</li>
+<li>grayscale: if the image is in grayscale, it indicates the average value of the single color channel across all pixels in the image.</li>
+<li>R, G, B, ALPHA: if the image is colored, these indicate the average values of each color channel across all pixels in the image.</li>
+</ul>
+<p>Example:
+  <br>
+  <br>
+<img src="./images_readme/6.png"></p>
+<h2 id="external-links">External Links</h2>
+<ul>
+<li><p>Start2Impact website <a href="https://www.start2impact.it/">here</a>.</p>
+</li>
+<li><p>My Linkedin profile <a href="https://www.linkedin.com/in/gabriele-zenobi/">here</a>.</p>
+</li>
+<li><p>My Github profile <a href="https://github.com/GabrieleRepo">here</a>.</p>
+</li>
+</ul>
+</body></html>
