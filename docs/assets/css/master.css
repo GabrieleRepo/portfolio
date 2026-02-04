@@ -24,6 +24,23 @@ body {
     color: #FFD558;
 }
 
+.text-justify {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.link-accent {
+    color: #FFD558;
+    text-decoration: none;
+    text-underline-offset: 3px;
+    font-weight: 500;
+}
+
+.link-accent:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
 /* -------------------- */
 /* Navbar & Menu        */
 /* -------------------- */
@@ -94,7 +111,7 @@ body {
     background-color: #192C3E;
 }
 
-.custom-header h1, h3 {
+.custom-header h1, h2 {
     color: #FFD558;
 }
 
