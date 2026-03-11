@@ -48,8 +48,9 @@
                             Projects
                             </a>
                             <ul class="dropdown-menu text-center">
-                                <li><a class="dropdown-item" href="#counter-app">Gather Forum</a></li>
+                                <li><a class="dropdown-item" href="#tic-tac-toe">Tic Tac Toe</a></li>
                                 <li><a class="dropdown-item" href="#gather">Interactive Counter</a></li>
+                                <li><a class="dropdown-item" href="#counter-app">Gather Forum</a></li>
                                 <li><a class="dropdown-item" href="#library">Library Management System</a></li>
                                 <li><a class="dropdown-item" href="#fetal_classification">Fetal Health Classification</a></li>
                                 <li><a class="dropdown-item" href="#diabetes">Diabetes Progression</a></li>
@@ -78,8 +79,7 @@
             <h2 class="fw-bold mb-4">I'm <span class="accent-text">Gabriele Zenobi</span>.</h2>
             <div class="col-lg-6 mx-auto">
                 <p class="lead mb-4">
-                    Here, you'll find my projects in <span class="highlighted">data analysis</span>, <span class="highlighted">data science</span>, <span class="highlighted">Python</span>, and <span class="highlighted">web development</span> — <br>
-                    work I've done and learned from.
+                    Here, you'll find my projects in <span class="highlighted">data analysis</span>, <span class="highlighted">data science</span>, and <span class="highlighted">web development</span>.
                 </p>
                 <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
                     <a
@@ -177,6 +177,10 @@
                                                 <span class="text-dark-mode">Bootstrap 5</span>
                                             </div>
                                             <div class="d-flex flex-column align-items-center">
+                                                <img class="d-block mb-2" src="assets/img/skills/vue_js.png" alt="Django logo" width="72" height="72" loading="lazy">
+                                                <span class="text-dark-mode">Vue.js</span>
+                                            </div>                                            
+                                            <div class="d-flex flex-column align-items-center">
                                                 <img class="d-block mb-2" src="assets/img/skills/django.svg" alt="Django logo" width="72" height="72" loading="lazy">
                                                 <span class="text-dark-mode">Django</span>
                                             </div>
@@ -241,14 +245,18 @@
                                                 <div class="d-flex flex-column align-items-center">
                                                     <img class="d-block mb-2" src="assets/img/skills/vscode.png" alt="VS Code logo" width="72" height="72" loading="lazy">
                                                     <span class="text-dark-mode">VS Code</span>
-                                                </div>                                        
+                                                </div>
+                                                <div class="d-flex flex-column align-items-center">
+                                                    <img class="d-block mb-2" src="assets/img/skills/vite.png" alt="VS Code logo" width="72" height="72" loading="lazy">
+                                                    <span class="text-dark-mode">Vite</span>
+                                                </div>                                                                                         
                                                 <div class="d-flex flex-column align-items-center">
                                                     <img class="d-block mb-2" src="assets/img/skills/jupyter.svg" alt="Jupyter logo" width="72" height="72" loading="lazy">
-                                                    <span class="text-dark-mode">Jupyter</span>
+                                                    <span class="text-dark-mode">Jupyter Notebook</span>
                                                 </div>
                                                 <div class="d-flex flex-column align-items-center">
                                                     <img class="d-block mb-2" src="assets/img/skills/anaconda.png" alt="Anaconda logo" width="72" height="72" loading="lazy">
-                                                    <span class="text-dark-mode">conda</span>
+                                                    <span class="text-dark-mode">Conda</span>
                                                 </div>                
                                             </div>
                                         </div>
@@ -436,22 +444,23 @@
             </div>
             <!-- GRID CARDS -->
             <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-3 g-3">
-                <div class="col mb-3" id="gather">
+                <div class="col mb-3" id="tic-tac-toe">
                     <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
-                        <a href="https://github.com/GabrieleRepo/gather-forum">
-                            <img src="assets/img/projects/gather.png" class="card-img-top" alt="Gather forum cover image">
+                        <a href="https://gz-tic-tac-toe.netlify.app/">
+                            <img src="assets/img/projects/tic-tac-toe.png" class="card-img-top" alt="Tic Tac Toe cover image">
                         </a>
                         <div class="card-body px-md-4">
-                            <h5 class="card-title fw-bold mt-2 mb-3">Gather Forum</h5>
+                            <h5 class="card-title fw-bold mt-2 mb-3">Tic Tac Toe</h5>
                             <p class="card-text text-dark-mode">
-                                A responsive multi-category forum with user registration, login, password reset, threaded discussions, search, profiles, and pagination. <br><br>
-                                <span class="fw-bold highlighted">Tech Stack:</span> Python, Django (backend & auth), Bootstrap (frontend).
+                                A fully interactive Tic Tac Toe web application that allows two players to play locally, with real-time UI updates and winner detection. <br><br>
+                                <span class="fw-bold highlighted">Tech Stack:</span> HTML, CSS, JavaScript, Vue, Vite, Bootstrap.
                             </p>
                         </div>
                         <div class="card-footer bg-transparent border-0 px-md-4">
                             <div class="d-flex justify-content-between align-items-center">
                                 <div class="btn-group">
-                                    <a type="button" class="btn btn-sm custom-primary-outline" href="https://github.com/GabrieleRepo/gather-forum">Learn More</a>
+                                    <a class="btn btn-sm custom-yellow-outline" href="https://gz-tic-tac-toe.netlify.app/">Live Demo</a>
+                                    <a class="btn btn-sm custom-primary-outline" href="https://github.com/GabrieleRepo/tic-tac-toe-vue">GitHub</a>
                                 </div>
                                 <span class="badge rounded-pill bg-primary">Web Development</span>
                             </div>
@@ -469,13 +478,38 @@
                             <p class="card-text text-dark-mode">
                                 A simple interactive counter that lets users increment, decrement, and reset a numeric value. 
                                 Users can control how much the value increases or decreases with each action by customizing the step size (delta). <br><br>
-                                <span class="fw-bold highlighted">Tech Stack:</span> JavaScript, HTML, CSS, and Bootstrap for responsive UI.
+                                <span class="fw-bold highlighted">Tech Stack:</span> HTML, CSS, JavaScript, Bootstrap.
                             </p>
                         </div>
                         <div class="card-footer bg-transparent border-0 px-md-4">
                             <div class="d-flex justify-content-between align-items-center">
                                 <div class="btn-group">
-                                    <a type="button" class="btn btn-sm custom-primary-outline" href="https://gz-counter.netlify.app/">Learn More</a>
+                                    <a class="btn btn-sm custom-yellow-outline" href="https://gz-counter.netlify.app/">Live Demo</a>
+                                    <a type="button" class="btn btn-sm custom-primary-outline" href="https://github.com/GabrieleRepo/js-counter">GitHub</a>
+                                </div>
+                                <span class="badge rounded-pill bg-primary">Web Development</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col mb-3" id="gather">
+                    <div class="card shadow-sm h-100 blue-inner-card px-0 pt-0">
+                        <a href="https://github.com/GabrieleRepo/gather-forum">
+                            <img src="assets/img/projects/gather.png" class="card-img-top" alt="Gather forum cover image">
+                        </a>
+                        <div class="card-body px-md-4">
+                            <h5 class="card-title fw-bold mt-2 mb-3">Gather Forum</h5>
+                            <p class="card-text text-dark-mode">
+                                A responsive multi-category forum with user registration, login, password reset, threaded discussions, search, profiles, and pagination. <br><br>
+                                <span class="fw-bold highlighted">Tech Stack:</span> Python, Django (backend & auth), Bootstrap (frontend).
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 px-md-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group">
+                                    <a class="btn btn-sm custom-yellow-outline" href="https://cdn.jsdelivr.net/gh/GabrieleRepo/gather-forum/demo/gather_forum_demo.mp4">Video Demo</a>
+                                    <a class="btn btn-sm custom-primary-outline" href="https://github.com/GabrieleRepo/gather-forum">GitHub</a>
                                 </div>
                                 <span class="badge rounded-pill bg-primary">Web Development</span>
                             </div>
@@ -746,6 +780,7 @@
         </div>
     </section>
 
+    <div class="my-4 my-md-5"></div>
 
     <!--FOOTER-->
     <section id="footer" class="custom-footer">

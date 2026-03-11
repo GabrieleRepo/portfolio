@@ -260,6 +260,20 @@ body {
     transform: translateY(-2px);
 }
 
+/* Yellow Button */
+.custom-yellow-outline {
+    color: #FFD558;
+    border-radius: 15px;
+    font-weight: bold;
+    border: 2px solid #FFD558;
+}
+
+.custom-yellow-outline:hover { 
+    background-color: #FFD558; 
+    color: #0F1A1F; 
+    transform: translateY(-2px);
+}
+
 /* -------------------- */
 /* IMAGES               */
 /* -------------------- */
